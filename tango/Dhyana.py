@@ -84,6 +84,8 @@ class Dhyana(PyTango.LatestDeviceImpl):
 
         if self.temperature_target:
             _DhyanaCam.setTemperatureTarget(self.temperature_target)
+        if self.cooler_enable:
+            _DhyanaCam.setThermoelectricCooler(self.cooler_enable)
         if self.trigger_mode:
             _DhyanaCam.setTriggerMode(self.__TriggerMode[self.trigger_mode.upper()])
         if self.trigger_edge:
@@ -165,6 +167,9 @@ class DhyanaClass(PyTango.DeviceClass):
         'temperature_target':
         [PyTango.DevDouble,
          "Temperature set point", -10],
+        'cooler_enable':
+        [PyTango.DevBoolean,
+         "Thermoelectric cooler enable", 1],
         'trigger_mode':
         [PyTango.DevString,
          "Tucam trigger mode", "STANDARD"],
@@ -221,6 +226,15 @@ class DhyanaClass(PyTango.DeviceClass):
              'unit': 'C',
              'format': '',
              'description': 'Temperature target',
+         }],
+        'cooler_enable':
+        [[PyTango.DevBoolean,
+          PyTango.SCALAR,
+          PyTango.READ_WRITE],
+         {
+             'unit': 'N/A',
+             'format': '',
+             'description': 'thermoelectric cooler enable',
          }],
         'global_gain':
         [[PyTango.DevString,
